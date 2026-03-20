@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Job Market Intelligence — Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --bg2: #111118; --bg3: #1a1a24;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+    --accent: #00e5a0; --accent2: #7c6fff; --accent3: #ff6b6b; --amber: #ffc55a;
+    --text: #f0f0f8; --muted: #6b6b80; --muted2: #9898b0;
+    --font-head: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-mono); font-size:13px; line-height:1.6; min-height:100vh; overflow-x:hidden; }
+  body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; background-image: linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px); background-size:40px 40px; }
+  .wrapper { position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:0 24px 48px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:28px 0 24px; border-bottom:1px solid var(--border); margin-bottom:28px; animation:fadeDown 0.6s ease both; }
+  .logo { display:flex; align-items:center; gap:12px; }
+  .logo-mark { width:36px; height:36px; border:1.5px solid var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .logo-mark::after { content:''; position:absolute; width:18px; height:18px; background:var(--accent); clip-path:polygon(0 100%,40% 40%,70% 65%,100% 0,100% 100%); bottom:6px; left:50%; transform:translateX(-50%); }
+  .logo-text { font-family:var(--font-head); font-size:16px; font-weight:700; letter-spacing:-0.02em; }
+  .logo-sub  { font-size:11px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-top:1px; }
+  .header-right { display:flex; align-items:center; gap:16px; }
+  .live-badge { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; padding:6px 12px; border:1px solid rgba(0,229,160,0.25); border-radius:20px; background:rgba(0,229,160,0.05); }
+  .live-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2s ease-in-out infinite; }
+  .timestamp { font-size:11px; color:var(--muted); }
+  .metrics-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; animation:fadeUp 0.6s 0.1s ease both; }
+  .metric-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; position:relative; overflow:hidden; transition:border-color 0.2s, transform 0.2s; }
+  .metric-card:hover { border-color:var(--border2); transform:translateY(-2px); }
+  .metric-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--card-accent,var(--accent)); border-radius:12px 12px 0 0; }
+  .metric-label { font-size:10px; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; }
+  .metric-value { font-family:var(--font-head); font-size:32px; font-weight:800; line-height:1; margin-bottom:8px; letter-spacing:-0.02em; }
+  .metric-sub   { font-size:11px; color:var(--accent); }
+  .main-grid  { display:grid; grid-template-columns:1fr 380px; gap:16px; margin-bottom:16px; animation:fadeUp 0.6s 0.2s ease both; }
+  .panel { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; transition:border-color 0.2s; }
+  .panel:hover { border-color:var(--border2); }
+  .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .panel-title { font-family:var(--font-head); font-size:13px; font-weight:600; color:var(--muted2); letter-spacing:0.06em; text-transform:uppercase; }
+  .panel-tag   { font-size:10px; padding:3px 8px; border-radius:4px; background:rgba(124,111,255,0.12); color:var(--accent2); border:1px solid rgba(124,111,255,0.2); }
+  .chart-wrap  { position:relative; height:180px; }
+  .skill-row   { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .skill-name  { width:72px; font-size:12px; color:var(--muted2); flex-shrink:0; }
+  .skill-track { flex:1; height:6px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+  .skill-fill  { height:100%; border-radius:3px; width:0; transition:width 1s cubic-bezier(0.16,1,0.3,1); }
+  .skill-count { font-size:11px; color:var(--muted); width:30px; text-align:right; flex-shrink:0; }
+  .job-list { display:flex; flex-direction:column; gap:10px; }
+  .job-card { background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; gap:12px; align-items:flex-start; transition:border-color 0.2s,background 0.2s; cursor:pointer; }
+  .job-card:hover { border-color:rgba(0,229,160,0.25); background:rgba(0,229,160,0.03); }
+  .job-logo  { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:12px; font-weight:700; flex-shrink:0; background:rgba(255,255,255,0.06); color:var(--muted2); }
+  .job-info  { flex:1; min-width:0; }
+  .job-title { font-family:var(--font-head); font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:3px; }
+  .job-meta  { font-size:11px; color:var(--muted); margin-bottom:7px; }
+  .job-tags  { display:flex; gap:5px; flex-wrap:wrap; }
+  .tag       { font-size:10px; padding:2px 7px; border-radius:4px; border:1px solid var(--border2); color:var(--muted2); }
+  .apply-tag { background:rgba(0,229,160,0.08); border-color:rgba(0,229,160,0.4); color:var(--accent); font-weight:500; }
+  .job-card:hover .apply-tag { background:rgba(0,229,160,0.18); }
+  .tag.internshala { background:rgba(0,229,160,0.08); border-color:rgba(0,229,160,0.3); color:var(--accent); }
+  .tag.naukri      { background:rgba(124,111,255,0.08); border-color:rgba(124,111,255,0.3); color:var(--accent2); }
+  .tag.indeed      { background:rgba(255,197,90,0.08); border-color:rgba(255,197,90,0.3); color:var(--amber); }
+  .bottom-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; animation:fadeUp 0.6s 0.3s ease both; }
+  .company-row  { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); }
+  .company-row:last-child { border-bottom:none; }
+  .company-left { display:flex; align-items:center; gap:8px; }
+  .company-dot  { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+  .company-name { font-size:12px; color:var(--muted2); }
+  .company-count{ font-family:var(--font-head); font-size:13px; font-weight:600; }
+  .donut-wrap   { position:relative; height:160px; }
+  .donut-legend { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .legend-row   { display:flex; align-items:center; justify-content:space-between; font-size:11px; }
+  .legend-left  { display:flex; align-items:center; gap:6px; color:var(--muted2); }
+  .legend-dot   { width:8px; height:8px; border-radius:2px; }
+  .legend-pct   { font-family:var(--font-head); font-weight:600; }
+  .pipeline-steps { display:flex; flex-direction:column; gap:10px; }
+  .pipe-step { display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--bg3); border-radius:8px; border:1px solid var(--border); }
+  .pipe-icon { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+  .pipe-info { flex:1; }
+  .pipe-name { font-size:12px; margin-bottom:1px; }
+  .pipe-time { font-size:10px; color:var(--muted); }
+  .pipe-status { font-size:10px; padding:3px 8px; border-radius:4px; letter-spacing:0.06em; font-weight:500; }
+  .status-ok      { background:rgba(0,229,160,0.1); color:var(--accent); border:1px solid rgba(0,229,160,0.2); }
+  .status-pending { background:rgba(107,107,128,0.1); color:var(--muted2); border:1px solid rgba(107,107,128,0.2); }
+  .empty { text-align:center; color:var(--muted); padding:24px 0; font-size:12px; }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse    { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+  ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <div>
+        <div class="logo-text">JobIntel</div>
+        <div class="logo-sub">Data Engineer · Live Dashboard</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="live-badge"><div class="live-dot"></div>Connected to Flask</div>
+      <div class="timestamp" id="clock">—</div>
+    </div>
+  </header>
+
+  <div class="metrics-row">
+    <div class="metric-card" style="--card-accent:#00e5a0;">
+      <div class="metric-label">Total jobs scraped</div>
+      <div class="metric-value" id="m-total">—</div>
+      <div class="metric-sub" id="m-sub">From jobs_output.csv</div>
+    </div>
+    <div class="metric-card" style="--card-accent:#7c6fff;">
+      <div class="metric-label">Unique companies</div>
+      <div class="metric-value" id="m-companies">—</div>
+      <div class="metric-sub">Across all portals</div>
+    </div>
+    <div class="metric-card" style="--card-accent:#ffc55a;">
+      <div class="metric-label">Last pipeline run</div>
+      <div class="metric-value" style="font-size:15px;margin-top:8px;" id="m-lastrun">—</div>
+      <div class="metric-sub">Auto-detected</div>
+    </div>
+    <div class="metric-card" style="--card-accent:#ff6b6b;">
+      <div class="metric-label">Remote roles</div>
+      <div class="metric-value" id="m-remote">—</div>
+      <div class="metric-sub">Of total listings</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Jobs by portal</span>
+          <span class="panel-tag">Live from CSV</span>
+        </div>
+        <div class="chart-wrap"><canvas id="sourceChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Top in-demand skills</span>
+          <span class="panel-tag" id="skill-tag">—</span>
+        </div>
+        <div id="skillBars"><div class="empty">Loading skills...</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Latest job postings</span>
+        <span class="panel-tag">Real data</span>
+      </div>
+      <div class="job-list" id="jobList"><div class="empty">Loading jobs...</div></div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Top hiring companies</span></div>
+      <div id="companyList"><div class="empty">Loading...</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Portal breakdown</span></div>
+      <div class="donut-wrap"><canvas id="donutChart"></canvas></div>
+      <div class="donut-legend" id="donutLegend"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">Pipeline status</span></div>
+      <div class="pipeline-steps" id="pipelineSteps"><div class="empty">Loading...</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  const API    = "http://localhost:5000/api";
+  const COLORS = ['#00e5a0','#7c6fff','#ffc55a','#ff6b6b','#5cc8ff','#ff9fff'];
+
+  function tick() {
+    const n = new Date();
+    document.getElementById('clock').textContent =
+      n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) + '  ' +
+      n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  }
+  tick(); setInterval(tick, 60000);
+
+  function animCount(el, target, suffix='') {
+    let v=0, step=target/40;
+    const t=setInterval(()=>{
+      v=Math.min(v+step,target);
+      el.textContent=Math.round(v).toLocaleString()+suffix;
+      if(v>=target) clearInterval(t);
+    },20);
+  }
+
+  // Metrics
+  fetch(`${API}/metrics`).then(r=>r.json()).then(d=>{
+    animCount(document.getElementById('m-total'),     d.total_jobs);
+    animCount(document.getElementById('m-companies'), d.companies);
+    animCount(document.getElementById('m-remote'),    d.remote_pct, '%');
+  }).catch(()=>{
+    document.getElementById('m-total').textContent='Start Flask!';
+    document.getElementById('m-total').style.fontSize='16px';
+  });
+
+  // Status
+  fetch(`${API}/status`).then(r=>r.json()).then(d=>{
+    document.getElementById('m-lastrun').textContent = d.csv_exists ? d.last_update : 'Not found';
+
+    const el = document.getElementById('pipelineSteps');
+    el.innerHTML='';
+    const steps = [
+      {icon:'⬇', bg:'rgba(0,229,160,0.1)',  name:'Scrape jobs',       time:`Last: ${d.last_update}`,        ok:d.csv_exists},
+      {icon:'✦', bg:'rgba(124,111,255,0.1)',name:'Clean & transform',  time:`${d.total_rows} rows processed`, ok:d.total_rows>0},
+      {icon:'⬡', bg:'rgba(255,197,90,0.1)', name:'Save to CSV',        time:'jobs_output.csv',               ok:d.csv_exists},
+      {icon:'◎', bg:'rgba(0,229,160,0.1)',  name:'Dashboard refresh',  time:'On page load',                  ok:true},
+      {icon:'✉', bg:'rgba(255,107,107,0.1)',name:'Email digest',        time:'Add Airflow DAG next',          ok:false},
+    ];
+    steps.forEach(s=>{
+      const div=document.createElement('div');
+      div.className='pipe-step';
+      div.innerHTML=`
+        <div class="pipe-icon" style="background:${s.bg};">${s.icon}</div>
+        <div class="pipe-info">
+          <div class="pipe-name">${s.name}</div>
+          <div class="pipe-time">${s.time}</div>
+        </div>
+        <span class="pipe-status ${s.ok?'status-ok':'status-pending'}">${s.ok?'OK':'Pending'}</span>`;
+      el.appendChild(div);
+    });
+  });
+
+  // Skills
+  fetch(`${API}/skills`).then(r=>r.json()).then(skills=>{
+    const container=document.getElementById('skillBars');
+    container.innerHTML='';
+    document.getElementById('skill-tag').textContent=`${skills.length} found`;
+    if(!skills.length){container.innerHTML='<div class="empty">No skill data — run scraper first</div>';return;}
+    const sc=['#00e5a0','#00e5a0','#7c6fff','#7c6fff','#ffc55a','#ffc55a','#ff6b6b','#ff6b6b'];
+    skills.forEach((s,i)=>{
+      const row=document.createElement('div');
+      row.className='skill-row';
+      row.innerHTML=`
+        <span class="skill-name">${s.name}</span>
+        <div class="skill-track"><div class="skill-fill" data-pct="${s.pct}" style="background:${sc[i]||'#7c6fff'};"></div></div>
+        <span class="skill-count">${s.count}</span>`;
+      container.appendChild(row);
+    });
+    setTimeout(()=>{
+      document.querySelectorAll('.skill-fill').forEach(el=>{ el.style.width=el.dataset.pct+'%'; });
+    },300);
+  });
+
+  // Jobs
+  fetch(`${API}/jobs`).then(r=>r.json()).then(jobs=>{
+    const list=document.getElementById('jobList');
+    list.innerHTML='';
+    if(!jobs.length){list.innerHTML='<div class="empty">No jobs yet — run job_scraper.py first</div>';return;}
+    jobs.forEach(j=>{
+      const initials=(j.company||'NA').substring(0,2).toUpperCase();
+      const src=(j.source||'').toLowerCase();
+      const skillTags=(j.skills||'').split('|').slice(0,2).map(s=>s.trim()).filter(Boolean)
+        .map(s=>`<span class="tag">${s}</span>`).join('');
+      const card=document.createElement('div');
+      card.className='job-card';
+      card.title='Click to apply';
+      card.onclick=()=>{ if(j.apply_url) window.open(j.apply_url,'_blank'); };
+      card.innerHTML=`
+        <div class="job-logo">${initials}</div>
+        <div class="job-info">
+          <div class="job-title">${j.title||'N/A'}</div>
+          <div class="job-meta">${j.company} · ${j.location} · ${j.salary}</div>
+          <div class="job-tags">
+            <span class="tag ${src}">${src}</span>
+            ${skillTags}
+            <span class="tag apply-tag">Apply ↗</span>
+          </div>
+        </div>`;
+      list.appendChild(card);
+    });
+  });
+
+  // Companies
+  fetch(`${API}/companies`).then(r=>r.json()).then(companies=>{
+    const el=document.getElementById('companyList');
+    el.innerHTML='';
+    if(!companies.length){el.innerHTML='<div class="empty">No data yet</div>';return;}
+    companies.forEach((c,i)=>{
+      const row=document.createElement('div');
+      row.className='company-row';
+      row.innerHTML=`
+        <div class="company-left">
+          <div class="company-dot" style="background:${COLORS[i%COLORS.length]};"></div>
+          <span class="company-name">${c.name}</span>
+        </div>
+        <span class="company-count" style="color:${COLORS[i%COLORS.length]};">${c.count} jobs</span>`;
+      el.appendChild(row);
+    });
+  });
+
+  // Source charts
+  fetch(`${API}/sources`).then(r=>r.json()).then(sources=>{
+    if(!sources.length) return;
+    const labels=sources.map(s=>s.name);
+    const values=sources.map(s=>s.count);
+    const colors=sources.map((_,i)=>COLORS[i%COLORS.length]);
+    const chartCfg = {
+      backgroundColor:'#1a1a24', borderColor:'rgba(255,255,255,0.1)',
+      borderWidth:1, titleColor:'#f0f0f8', bodyColor:'#9898b0', padding:10, cornerRadius:8
+    };
+    new Chart(document.getElementById('sourceChart'),{
+      type:'bar',
+      data:{ labels, datasets:[{ data:values, backgroundColor:colors, borderRadius:6, borderSkipped:false }] },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false}, tooltip:{...chartCfg, callbacks:{label:ctx=>` ${ctx.parsed.y} jobs`}} },
+        scales:{
+          x:{ grid:{display:false}, ticks:{color:'#6b6b80',font:{family:"'DM Mono'",size:11}} },
+          y:{ grid:{color:'rgba(255,255,255,0.04)'}, ticks:{color:'#6b6b80',font:{family:"'DM Mono'",size:11}} }
+        }
+      }
+    });
+    new Chart(document.getElementById('donutChart'),{
+      type:'doughnut',
+      data:{ labels, datasets:[{ data:values, backgroundColor:colors, borderWidth:0, hoverOffset:6 }] },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'72%', plugins:{legend:{display:false}, tooltip:chartCfg} }
+    });
+    const legend=document.getElementById('donutLegend');
+    const total=values.reduce((a,b)=>a+b,0);
+    sources.forEach((s,i)=>{
+      const pct=Math.round((s.count/total)*100);
+      const row=document.createElement('div');
+      row.className='legend-row';
+      row.innerHTML=`
+        <div class="legend-left"><div class="legend-dot" style="background:${colors[i]};"></div><span>${s.name}</span></div>
+        <span class="legend-pct" style="color:${colors[i]};">${pct}%</span>`;
+      legend.appendChild(row);
+    });
+  });
+</script>
+</body>
+</html>

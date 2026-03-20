@@ -1,0 +1,18 @@
+# Web scraping
+requests==2.31.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+
+# Data cleaning
+pandas==2.2.1
+
+# Database
+sqlalchemy==2.0.28
+psycopg2-binary==2.9.9
+
+# Scheduling (Airflow — install separately, see below)
+# apache-airflow==2.8.3
+
+# Utilities
+python-dotenv==1.0.1
+fake-useragent==1.5.1
